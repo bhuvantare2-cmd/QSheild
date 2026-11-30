@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.SettingsController"
+      spacing="16">
+
+    <VBox styleClass="card" spacing="14">
+        <Label text="Assessment &amp; Organization Preferences" styleClass="card-title"/>
+
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="210" prefWidth="220"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Organization / Lab Name:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="orgNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="HNDL Threat Horizon (Years):" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="horizonYearsField" promptText="e.g., 10" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Default Report Export Folder:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="reportDirField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Automatic Risk Reassessment:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="autoAssessCheck" text="Automatically recalculate risk score when saving an asset"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="Save Settings" onAction="#handleSaveSettings" styleClass="btn-primary"/>
+            <Label fx:id="saveStatusLabel" styleClass="field-value-accent"/>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="card" spacing="10">
+        <Label text="Runtime, Database &amp; Cryptographic Provider Status" styleClass="card-title"/>
+        <GridPane hgap="16" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="210" prefWidth="220"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="SQLite Database Path:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="dbPathLabel" styleClass="field-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="JCA / Bouncy Castle Provider:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="bcStatusLabel" styleClass="field-value-accent" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Java Runtime:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="javaRuntimeLabel" styleClass="field-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+</VBox>

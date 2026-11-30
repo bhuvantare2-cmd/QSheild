@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.ReferenceController"
+      spacing="16">
+
+    <!-- Topic Navigation List -->
+    <VBox styleClass="card" prefWidth="280" minWidth="250" spacing="10">
+        <Label text="Learning Topics" styleClass="card-title"/>
+        <ListView fx:id="topicListView" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Topic Content Reader -->
+    <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="topicTitleLabel" text="Topic" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="topicTagLabel" text="PQC" styleClass="badge-cyan"/>
+            </HBox>
+            <Label fx:id="topicSummaryLabel" wrapText="true" styleClass="field-value-accent"/>
+            <Label fx:id="topicBodyLabel" wrapText="true" styleClass="body-text"/>
+            <VBox styleClass="disclaimer-bar" spacing="4">
+                <Label text="Credible Standards &amp; References" styleClass="field-label"/>
+                <Label fx:id="topicReferenceLabel" wrapText="true" styleClass="muted-text"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

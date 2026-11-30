@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<TabPane xmlns="http://javafx.com/javafx/21"
+         xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.qshield.controller.PqcMigrationController"
+         tabClosingPolicy="UNAVAILABLE">
+
+    <!-- Tab 1: Asset-Specific PQC Recommendations (Module 5) -->
+    <Tab text="Asset PQC Recommendations">
+        <HBox spacing="14" style="-fx-padding: 12 0 0 0;">
+            <TableView fx:id="recommendationTable" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="recCodeCol" text="Asset ID" prefWidth="82"/>
+                    <TableColumn fx:id="recAssetCol" text="Asset Name" prefWidth="185"/>
+                    <TableColumn fx:id="recCurrentCol" text="Current Alg" prefWidth="110"/>
+                    <TableColumn fx:id="recRiskCol" text="Risk" prefWidth="88"/>
+                    <TableColumn fx:id="recTargetCol" text="Recommended Evaluation Target" prefWidth="235"/>
+                    <TableColumn fx:id="recPriorityCol" text="Priority" prefWidth="85"/>
+                    <TableColumn fx:id="recComplexityCol" text="Complexity" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" prefWidth="375" minWidth="325">
+                <VBox styleClass="card" spacing="10">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label fx:id="recDetailTitle" text="Recommendation Details" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="recPriorityBadge" text="-" styleClass="badge-cyan"/>
+                    </HBox>
+
+                    <Label text="Recommended Target:" styleClass="field-label"/>
+                    <Label fx:id="recTargetLabel" text="-" wrapText="true" styleClass="field-value-accent"/>
+
+                    <Label text="Migration Rationale:" styleClass="field-label"/>
+                    <Label fx:id="recRationaleLabel" text="-" wrapText="true" styleClass="body-text"/>
+
+                    <Label text="Purpose &amp; Non-Interchangeability:" styleClass="field-label"/>
+                    <Label fx:id="recPurposeNoteLabel" text="-" wrapText="true" styleClass="body-text"/>
+
+                    <Label text="Key/Signature Sizes &amp; Performance:" styleClass="field-label"/>
+                    <Label fx:id="recPerfLabel" text="-" wrapText="true" styleClass="body-text"/>
+
+                    <Label text="Compatibility &amp; Migration Complexity:" styleClass="field-label"/>
+                    <Label fx:id="recCompatLabel" text="-" wrapText="true" styleClass="muted-text"/>
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </Tab>
+
+    <!-- Tab 2: 7-Step Actionable Migration Roadmap (Module 5) -->
+    <Tab text="7-Step Migration Roadmap">
+        <VBox spacing="12" style="-fx-padding: 12 0 0 0;">
+            <VBox styleClass="card" spacing="6">
+                <Label text="Structured Post-Quantum Cryptography Transition Roadmap" styleClass="card-title"/>
+                <Label text="A phased, standards-aligned methodology for migrating infrastructure toward NIST FIPS 203/204/205 while preserving operational stability."
+                       wrapText="true" styleClass="muted-text"/>
+            </VBox>
+            <TableView fx:id="roadmapTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="roadStepCol" text="Step" prefWidth="65"/>
+                    <TableColumn fx:id="roadPhaseCol" text="Phase" prefWidth="175"/>
+                    <TableColumn fx:id="roadObjectiveCol" text="Objective" prefWidth="360"/>
+                    <TableColumn fx:id="roadActivitiesCol" text="Key Engineering Activities" prefWidth="430"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Tab 3: NIST Algorithm Classification Catalog (Module 4) -->
+    <Tab text="Algorithm Classification Catalog">
+        <VBox spacing="14" style="-fx-padding: 12 0 0 0;">
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="card">
+                <TextField fx:id="algSearchField" promptText="Search algorithm name, family, purpose, or NIST standard..."
+                           HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="threatFilterCombo" prefWidth="240"/>
+                <Label fx:id="algCountLabel" text="24 algorithms" styleClass="badge-cyan"/>
+            </HBox>
+
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+                <TableView fx:id="algorithmTable" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="algNameCol" text="Algorithm" prefWidth="150"/>
+                        <TableColumn fx:id="algFamilyCol" text="Family" prefWidth="170"/>
+                        <TableColumn fx:id="algPurposeCol" text="Purpose" prefWidth="175"/>
+                        <TableColumn fx:id="algBitsCol" text="Classical Bits" prefWidth="95"/>
+                        <TableColumn fx:id="algThreatCol" text="Quantum Threat" prefWidth="210"/>
+                    </columns>
+                </TableView>
+
+                <VBox styleClass="card" prefWidth="370" minWidth="320" spacing="10">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label fx:id="algDetailTitle" text="Algorithm Analysis" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="algThreatBadge" text="-" styleClass="badge-cyan"/>
+                    </HBox>
+
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="115" prefWidth="115"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Family:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="algDetailFamily" text="-" wrapText="true" styleClass="field-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Purpose:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="algDetailPurpose" text="-" wrapText="true" styleClass="field-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Standard Status:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="algDetailStatus" text="-" wrapText="true" styleClass="field-value-accent" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Classical Security:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="algDetailClassical" text="-" wrapText="true" styleClass="field-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Label text="Technical Explanation:" styleClass="field-label"/>
+                    <Label fx:id="algDetailExplanation" text="-" wrapText="true" styleClass="body-text"/>
+
+                    <Label text="Recommended Migration Action:" styleClass="field-label"/>
+                    <Label fx:id="algDetailAction" text="-" wrapText="true" styleClass="field-value-accent"/>
+
+                    <Label text="References:" styleClass="field-label"/>
+                    <Label fx:id="algDetailRef" text="-" wrapText="true" styleClass="muted-text"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </Tab>
+</TabPane>

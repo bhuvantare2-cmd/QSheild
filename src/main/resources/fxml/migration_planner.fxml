@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.MigrationPlannerController"
+      spacing="14">
+
+    <!-- Overall Migration Progress Card -->
+    <VBox styleClass="card" spacing="10">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Overall PQC Migration Progress" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="progressPercentLabel" text="0% Complete" styleClass="badge-cyan"/>
+            <Button text="Sync Plans from Inventory" onAction="#handleSyncPlans" styleClass="btn-secondary"/>
+        </HBox>
+        <ProgressBar fx:id="overallProgressBar" maxWidth="Infinity" prefHeight="12" progress="0.0"/>
+        <HBox spacing="18">
+            <Label fx:id="completedCountLabel" text="Completed: 0" styleClass="badge-safe"/>
+            <Label fx:id="testingCountLabel" text="Testing: 0" styleClass="badge-cyan"/>
+            <Label fx:id="inProgressCountLabel" text="In Progress: 0" styleClass="badge-moderate"/>
+            <Label fx:id="plannedCountLabel" text="Planned: 0" styleClass="badge-high"/>
+            <Label fx:id="notStartedCountLabel" text="Not Started: 0" styleClass="badge-critical"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="statusFilterCombo" prefWidth="150"/>
+        </HBox>
+    </VBox>
+
+    <!-- Main Split: Migration Plans Table + Plan Editor -->
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="planTable" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="planCodeCol" text="Asset ID" prefWidth="82"/>
+                <TableColumn fx:id="planNameCol" text="Asset Name" prefWidth="185"/>
+                <TableColumn fx:id="planCurrentAlgCol" text="Current Alg" prefWidth="110"/>
+                <TableColumn fx:id="planRiskCol" text="Risk" prefWidth="85"/>
+                <TableColumn fx:id="planPriorityCol" text="Priority" prefWidth="85"/>
+                <TableColumn fx:id="planStatusCol" text="Status" prefWidth="105"/>
+                <TableColumn fx:id="planTargetCol" text="Target PQC / Action" prefWidth="200"/>
+                <TableColumn fx:id="planDeadlineCol" text="Deadline" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <VBox styleClass="card" prefWidth="360" minWidth="320" spacing="10">
+            <Label fx:id="editorHeaderLabel" text="Edit Migration Plan" styleClass="card-title"/>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="105" prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Priority:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="priorityCombo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Status:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="statusCombo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Target PQC:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="targetAlgField" promptText="e.g., ML-KEM-768" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Deadline:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="deadlinePicker" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Implementation Notes:" styleClass="field-label"/>
+            <TextArea fx:id="notesArea" prefRowCount="5" wrapText="true" VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="savePlanBtn" text="Save Migration Plan" onAction="#handleSavePlan" styleClass="btn-primary" disable="true"/>
+                <Label fx:id="saveFeedbackLabel" styleClass="field-value-accent" wrapText="true"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

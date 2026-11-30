@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.InventoryController"
+      spacing="14">
+
+    <!-- Filter & Action Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+        <TextField fx:id="searchField" promptText="Search name, ID, algorithm, owner, usage..."
+                   prefWidth="250" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="categoryFilterCombo" prefWidth="155"/>
+        <ComboBox fx:id="algorithmFilterCombo" prefWidth="155"/>
+        <ComboBox fx:id="riskFilterCombo" prefWidth="130"/>
+        <Button text="Reset" onAction="#handleResetFilters" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="SOMETIMES"/>
+        <Button text="+ Add Asset" onAction="#handleAddAsset" styleClass="btn-primary"/>
+        <Button fx:id="editButton" text="Edit" onAction="#handleEditAsset" styleClass="btn-secondary" disable="true"/>
+        <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteAsset" styleClass="btn-danger" disable="true"/>
+    </HBox>
+
+    <!-- Main Split: Asset Table + Detail Inspector -->
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="assetTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codeColumn" text="Asset ID" prefWidth="88"/>
+                    <TableColumn fx:id="nameColumn" text="Asset Name" prefWidth="200"/>
+                    <TableColumn fx:id="typeColumn" text="Category" prefWidth="120"/>
+                    <TableColumn fx:id="algorithmColumn" text="Algorithm" prefWidth="120"/>
+                    <TableColumn fx:id="keySizeColumn" text="Key Size" prefWidth="75"/>
+                    <TableColumn fx:id="sensitivityColumn" text="Sensitivity" prefWidth="90"/>
+                    <TableColumn fx:id="lifetimeColumn" text="Lifetime (yr)" prefWidth="85"/>
+                    <TableColumn fx:id="exposureColumn" text="Exposure" prefWidth="130"/>
+                    <TableColumn fx:id="riskColumn" text="Risk Score" prefWidth="105"/>
+                    <TableColumn fx:id="ownerColumn" text="Owner / Dept" prefWidth="125"/>
+                </columns>
+                <placeholder>
+                    <Label text="No cryptographic assets match the current filters." styleClass="muted-text"/>
+                </placeholder>
+            </TableView>
+            <Label fx:id="countStatusLabel" text="0 assets displayed" styleClass="muted-text"/>
+        </VBox>
+
+        <!-- Asset Details Inspector Panel -->
+        <VBox styleClass="card" prefWidth="330" minWidth="300" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Asset Details" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="detailThreatBadge" text="Select Asset" styleClass="badge-cyan"/>
+            </HBox>
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="105" prefWidth="105"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Asset ID:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="detailCodeLabel" text="-" styleClass="field-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Name:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="detailNameLabel" text="-" wrapText="true" styleClass="field-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Type:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="detailTypeLabel" text="-" styleClass="field-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Algorithm:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="detailAlgorithmLabel" text="-" styleClass="field-value-accent" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Key Size:" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="detailKeySizeLabel" text="-" styleClass="field-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Sensitivity:" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label fx:id="detailSensitivityLabel" text="-" styleClass="field-value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Data Lifetime:" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <Label fx:id="detailLifetimeLabel" text="-" styleClass="field-value" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="Exposure:" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <Label fx:id="detailExposureLabel" text="-" styleClass="field-value" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <Label text="Owner:" styleClass="field-label" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <Label fx:id="detailOwnerLabel" text="-" wrapText="true" styleClass="field-value" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                <Label text="Date Added:" styleClass="field-label" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                <Label fx:id="detailDateLabel" text="-" styleClass="field-value" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Usage:" styleClass="field-label"/>
+            <Label fx:id="detailUsageLabel" text="Select an asset to inspect details." wrapText="true" styleClass="body-text"/>
+
+            <Label text="Notes:" styleClass="field-label"/>
+            <Label fx:id="detailNotesLabel" text="-" wrapText="true" styleClass="muted-text"/>
+        </VBox>
+    </HBox>
+</VBox>

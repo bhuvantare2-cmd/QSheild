@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.qshield.controller.DashboardController"
+            fitToWidth="true">
+
+    <VBox spacing="16">
+        <!-- KPI Summary Row (6 Live Metrics) -->
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="16.66"/>
+                <ColumnConstraints percentWidth="16.66"/>
+                <ColumnConstraints percentWidth="16.66"/>
+                <ColumnConstraints percentWidth="16.66"/>
+                <ColumnConstraints percentWidth="16.66"/>
+                <ColumnConstraints percentWidth="16.7"/>
+            </columnConstraints>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="0">
+                <Label text="TOTAL ASSETS" styleClass="metric-label"/>
+                <Label fx:id="totalAssetsLabel" text="0" styleClass="metric-value-blue"/>
+                <Label text="Registered in SQLite" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="1">
+                <Label text="QUANTUM-VULNERABLE" styleClass="metric-label"/>
+                <Label fx:id="quantumVulnerableLabel" text="0" styleClass="metric-value-critical"/>
+                <Label text="Shor / Unassessed" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="2">
+                <Label text="URGENT MIGRATION" styleClass="metric-label"/>
+                <Label fx:id="urgentMigrationLabel" text="0" styleClass="metric-value-warning"/>
+                <Label text="High or Critical risk" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="3">
+                <Label text="QUANTUM-SAFE (PQC)" styleClass="metric-label"/>
+                <Label fx:id="pqcSafeLabel" text="0" styleClass="metric-value-safe"/>
+                <Label text="NIST FIPS 203/204/205" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="4">
+                <Label text="OVERALL RISK SCORE" styleClass="metric-label"/>
+                <Label fx:id="overallRiskScoreLabel" text="0.0" styleClass="metric-value-cyan"/>
+                <Label text="Avg prioritization (0-100)" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="5">
+                <Label text="MIGRATION PROGRESS" styleClass="metric-label"/>
+                <Label fx:id="migrationProgressLabel" text="0%" styleClass="metric-value-safe"/>
+                <Label text="Weighted plan status" styleClass="muted-text"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Charts Row 1: Risk Distribution & Algorithm Distribution -->
+        <HBox spacing="14">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="420" prefHeight="300">
+                <Label text="Risk Distribution" styleClass="card-title"/>
+                <PieChart fx:id="riskDistributionChart" legendSide="BOTTOM" VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="520" prefHeight="300">
+                <Label text="Algorithm Distribution" styleClass="card-title"/>
+                <BarChart fx:id="algorithmDistributionChart" legendVisible="false" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Algorithm"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Assets" minorTickVisible="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- Charts Row 2: Quantum Threat Distribution & Migration Priority Distribution -->
+        <HBox spacing="14">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="460" prefHeight="290">
+                <Label text="Quantum Vulnerability Classification Distribution" styleClass="card-title"/>
+                <PieChart fx:id="threatDistributionChart" legendSide="BOTTOM" VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="460" prefHeight="290">
+                <Label text="Migration Priority Distribution" styleClass="card-title"/>
+                <BarChart fx:id="priorityDistributionChart" legendVisible="false" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Priority"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Plans" minorTickVisible="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- Row 3: Before vs. After Planned Migration Risk Comparison & Recent Activity -->
+        <HBox spacing="14">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="560" prefHeight="310">
+                <Label text="Risk Comparison: Current vs. Projected Post-Migration" styleClass="card-title"/>
+                <BarChart fx:id="beforeAfterChart" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Asset"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Risk Score (0-100)" lowerBound="0" upperBound="100" autoRanging="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="380" prefHeight="310" spacing="8">
+                <Label text="Recent Assessment Activity" styleClass="card-title"/>
+                <ListView fx:id="recentActivityList" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

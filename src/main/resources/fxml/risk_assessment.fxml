@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.RiskAssessmentController"
+      spacing="14">
+
+    <!-- Action & Summary Bar -->
+    <HBox spacing="14" alignment="CENTER_LEFT" styleClass="card">
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Explainable Quantum Risk Scoring (0-100)" styleClass="card-title"/>
+            <Label fx:id="summaryBannerLabel" text="Evaluates quantum threat class, key margin, sensitivity, lifetime, exposure, and HNDL urgency."
+                   styleClass="muted-text" wrapText="true"/>
+        </VBox>
+        <Label fx:id="averageScoreBadge" text="Avg Score: 0/100" styleClass="badge-cyan"/>
+        <Button text="Reassess All Assets" onAction="#handleReassessAll" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Main Split: Risk Table + Transparent Factor Breakdown -->
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <TableView fx:id="assessmentTable" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="codeCol" text="Asset ID" prefWidth="86"/>
+                <TableColumn fx:id="nameCol" text="Asset Name" prefWidth="195"/>
+                <TableColumn fx:id="algCol" text="Algorithm" prefWidth="120"/>
+                <TableColumn fx:id="threatCol" text="Quantum Classification" prefWidth="195"/>
+                <TableColumn fx:id="scoreCol" text="Score" prefWidth="70"/>
+                <TableColumn fx:id="levelCol" text="Risk Level" prefWidth="95"/>
+                <TableColumn fx:id="urgencyCol" text="Migration Urgency" prefWidth="205"/>
+            </columns>
+        </TableView>
+
+        <VBox styleClass="card" prefWidth="370" minWidth="320" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="detailAssetLabel" text="Select an Asset" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="detailRiskBadge" text="-" styleClass="badge-cyan"/>
+            </HBox>
+
+            <VBox spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Composite Risk Score:" styleClass="field-label" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="detailScoreLabel" text="0 / 100" styleClass="field-value-accent"/>
+                </HBox>
+                <ProgressBar fx:id="scoreProgressBar" maxWidth="Infinity" prefHeight="10" progress="0.0"/>
+            </VBox>
+
+            <Label text="Transparent Scoring Factors" styleClass="card-title"/>
+            <GridPane hgap="12" vgap="7">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="75" prefWidth="85"/>
+                </columnConstraints>
+
+                <Label text="1. Algorithm Quantum Threat Base:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="factorBaseLabel" text="0" styleClass="field-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="2. Key Size / Margin Adjustment:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="factorKeyLabel" text="0" styleClass="field-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="3. Data Sensitivity Weight:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="factorSensitivityLabel" text="0" styleClass="field-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="4. Data Lifetime Weight:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="factorLifetimeLabel" text="0" styleClass="field-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="5. Exposure Level Weight:" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="factorExposureLabel" text="0" styleClass="field-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="6. HNDL &amp; Urgency Amplifier:" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label fx:id="factorHndlLabel" text="0" styleClass="field-value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Region prefHeight="2"/>
+
+            <Label text="Calculation Explanation &amp; Context" styleClass="field-label"/>
+            <Label fx:id="detailExplanationLabel" wrapText="true" styleClass="body-text"
+                   text="Select an assessed asset to inspect every scoring factor."/>
+        </VBox>
+    </HBox>
+</VBox>

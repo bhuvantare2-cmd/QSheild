@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.qshield.controller.ReportsController"
+      spacing="14">
+
+    <!-- Export Toolbar & Summary -->
+    <VBox styleClass="card" spacing="10">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                <Label text="Cryptographic Risk &amp; PQC Migration Assessment Reports" styleClass="card-title"/>
+                <Label fx:id="reportMetaLabel" wrapText="true" styleClass="muted-text"/>
+            </VBox>
+            <Button text="Export CSV Report..." onAction="#handleExportCsv" styleClass="btn-secondary"/>
+            <Button text="Export PDF Report..." onAction="#handleExportPdf" styleClass="btn-primary"/>
+        </HBox>
+
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <Label fx:id="summaryTotalLabel" text="Assets: 0" styleClass="badge-cyan"/>
+            <Label fx:id="summaryVulnerableLabel" text="Quantum-Vulnerable: 0" styleClass="badge-critical"/>
+            <Label fx:id="summaryAvgScoreLabel" text="Avg Risk: 0.0" styleClass="badge-moderate"/>
+            <Label fx:id="summaryProgressLabel" text="Migration Progress: 0%" styleClass="badge-safe"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="exportStatusLabel" styleClass="field-value-accent"/>
+        </HBox>
+    </VBox>
+
+    <!-- Report Preview Table -->
+    <VBox styleClass="card" spacing="8" VBox.vgrow="ALWAYS">
+        <Label text="Report Content Preview (Inventory, Risk Scores &amp; Recommended Targets)" styleClass="card-title"/>
+        <TableView fx:id="previewTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="prevCodeCol" text="Asset ID" prefWidth="82"/>
+                <TableColumn fx:id="prevNameCol" text="Asset Name" prefWidth="185"/>
+                <TableColumn fx:id="prevAlgCol" text="Algorithm" prefWidth="115"/>
+                <TableColumn fx:id="prevThreatCol" text="Quantum Threat" prefWidth="175"/>
+                <TableColumn fx:id="prevScoreCol" text="Risk Score" prefWidth="95"/>
+                <TableColumn fx:id="prevTargetCol" text="Recommended PQC Target" prefWidth="230"/>
+                <TableColumn fx:id="prevPriorityCol" text="Priority" prefWidth="85"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
