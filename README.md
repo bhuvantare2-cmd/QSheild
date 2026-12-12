@@ -27,11 +27,19 @@
 
 ## Setup Instructions for Windows 10 / 11
 
-### Prerequisites
+### Option A: Download & Run (No Coding Tools Required)
+
+1. Open the [GitHub Releases](https://github.com/bhuvantare2-cmd/QSheild/releases) page.
+2. Download **`QShield-Windows-x64.zip`**, extract it, and double-click **`QShield.exe`** (Java is already bundled inside).
+3. *(Alternative if Java 21 is installed)* Download **`QShield-Windows.jar`** and run `java -jar QShield-Windows.jar`.
+
+### Option B: Build from Source
+
+#### Prerequisites
 - **Java Development Kit (JDK) 21 LTS** (e.g., Eclipse Temurin 21)
 - **Apache Maven 3.9+** (or use the included Maven Wrapper `.\mvnw.cmd`)
 
-### Running from Windows PowerShell
+#### Running from Windows PowerShell
 
 ```powershell
 cd C:\Users\tarep\.gemini\antigravity\scratch\QShield
